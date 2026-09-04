@@ -1,0 +1,28 @@
+:root {
+    --bg: #060811;
+    --atmosphere: radial-gradient(ellipse 900px 600px at 75% 15%, rgba(120, 140, 190, 0.16), transparent 60%),
+                  radial-gradient(ellipse 700px 500px at 15% 90%, rgba(212, 165, 116, 0.08), transparent 60%),
+                  linear-gradient(180deg, #0b0e17 0%, #05060b 100%);
+
+    --header-bg: rgba(8, 10, 18, 0.55);
+    --surface: rgba(255, 255, 255, 0.04);
+    --surface-hover: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(212, 165, 116, 0.5);
+
+    --text: #eceef4;
+    --text-muted: #8b8fa3;
+
+    --accent: #d4a574;
+    --accent-glow: rgba(212, 165, 116, 0.45);
+    --accent-gradient: linear-gradient(135deg, #d4a574, #b8875a);
+
+    --bot-bubble: rgba(255, 255, 255, 0.035);
+    --user-bubble: rgba(212, 165, 116, 0.14);
+    --user-bubble-border: rgba(212, 165, 116, 0.3);
+    --user-bubble-text: #f5eee2;
+    --user-avatar-bg: rgba(212, 165, 116, 0.16);
+
+    --error-bubble: rgba(255, 90, 90, 0.12);
+    --error-text: #ff9a9a;
+}

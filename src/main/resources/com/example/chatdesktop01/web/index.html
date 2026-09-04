@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Nébula</title>
+
+
+    <!-- CSS principal -->
+    <link
+            rel="stylesheet"
+            href="style.css"
+    >
+
+
+    <!-- Tema escuro -->
+    <link
+            id="theme-dark"
+            rel="stylesheet"
+            href="../themes/dark.css"
+    >
+
+
+    <!-- Tema claro -->
+    <link
+            id="theme-light"
+            rel="stylesheet"
+            href="../themes/light.css"
+            disabled
+    >
+
+</head>
+
+
+<body>
+
+<div class="app">
+
+
+    <!-- Fundo -->
+    <div class="atmosphere"></div>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="app-header">
+
+        <div class="brand">
+
+            <span class="brand-mark">
+                ✦
+            </span>
+
+            <span class="brand-name">
+                NÉBULA
+            </span>
+
+        </div>
+
+
+        <button
+                id="theme-toggle"
+                class="theme-toggle"
+                title="Alternar tema"
+                type="button"
+        >
+            🌙
+        </button>
+
+    </header>
+
+
+    <!-- ================= CHAT ================= -->
+
+    <main
+            id="chat-window"
+            class="chat-window"
+    >
+
+        <!-- Introdução -->
+
+        <div class="intro">
+
+            <h2>
+                Imaginando<br>
+
+                <span class="accent">
+                    além do óbvio.
+                </span>
+            </h2>
+
+
+            <div class="intro-line"></div>
+
+
+            <p>
+                Pergunte qualquer coisa e a Nébula responde na hora.
+            </p>
+
+        </div>
+
+
+        <!-- Mensagem inicial -->
+
+        <div class="message bot">
+
+            <div class="avatar">
+                ✦
+            </div>
+
+
+            <div class="bubble">
+
+                Olá! Eu sou a
+                <strong>Nébula</strong>.
+
+                Pergunte qualquer coisa.
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= LOADING ================= -->
+
+    <div
+            id="typing-indicator"
+            class="typing-indicator hidden"
+            aria-hidden="true"
+    >
+        <div class="avatar">
+            ✦
+        </div>
+
+        <div class="bubble">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
+
+    <!-- ================= COMPOSER ================= -->
+
+    <footer class="composer">
+
+
+        <textarea
+                id="message-input"
+                class="message-input"
+                placeholder="Envie uma mensagem para a Nébula..."
+                rows="1"
+        ></textarea>
+
+
+        <button
+                id="send-button"
+                class="send-button"
+                type="button"
+                title="Enviar"
+        >
+            ➤
+        </button>
+
+
+    </footer>
+
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+
+</body>
+
+</html>
