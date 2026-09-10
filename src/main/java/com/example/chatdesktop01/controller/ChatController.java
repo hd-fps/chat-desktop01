@@ -9,7 +9,9 @@ import javafx.fxml.FXML;
 import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 import netscape.javascript.JSObject;
-
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -44,6 +46,34 @@ public class ChatController implements JSBridge.Listener {
         });
 
         engine.load(getClass().getResource("/com/example/chatdesktop01/web/index.html").toExternalForm());
+
+
+        webView.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                newScene.addEventFilter(javafx.scene.input.KeyEvent.KEY_PRESSED, event -> {
+                    System.out.println("Tecla pressionada: " + event.getCode() + " | Ctrl: " + event.isControlDown() + " | Shift: " + event.isShiftDown());
+
+                    boolean ctrlOrCmd = event.isControlDown() || event.isMetaDown();
+                    if (!ctrlOrCmd) return;
+
+                    if (event.getCode() == KeyCode.N) {
+                        webView.getEngine().executeScript("startNewConversation()");
+                        event.consume();
+                    } else if (event.getCode() == KeyCode.L && event.isShiftDown()) {
+                        try {
+                            Object resultado = webView.getEngine().executeScript(
+                                    "(function(){ clearInputField(); return messageInput.value; })()"
+                            );
+                            System.out.println("Valor do campo após clearInputField(): '" + resultado + "'");
+                        } catch (Exception e) {
+                            System.err.println("Erro ao executar clearInputField(): " + e.getMessage());
+                            e.printStackTrace();
+                        }
+                        event.consume();
+                    }
+                });
+            }
+        });
     }
 
     @Override
@@ -94,5 +124,16 @@ public class ChatController implements JSBridge.Listener {
         // Reforça a ligação — o WebView às vezes "esquece" esse membro
         window.setMember("javaBridge", new JSBridge(this));
         window.call(funcao, argumento);
+    }
+
+
+    @Override
+    public void onNewConversation() {
+        historico.clear();
+        historico.add(new ChatMessage(
+                "system",
+                "Você é a Nébula, uma assistente de IA amigável, direta e prestativa. Responda em português do Brasil."
+        ));
+        System.out.println("[Nébula] Histórico da conversa reiniciado.");
     }
 }

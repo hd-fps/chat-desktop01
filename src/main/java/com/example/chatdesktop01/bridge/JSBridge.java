@@ -4,6 +4,7 @@ public class JSBridge {
 
     public interface Listener {
         void onUserMessage(String message);
+        void onNewConversation();
     }
 
     private final Listener listener;
@@ -18,5 +19,10 @@ public class JSBridge {
             return;
         }
         listener.onUserMessage(message);
+    }
+
+    public void newConversation() {
+        System.out.println("[Nébula] javaBridge.newConversation() chamado pelo JS.");
+        listener.onNewConversation();
     }
 }

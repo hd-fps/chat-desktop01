@@ -75,6 +75,36 @@ function sendMessage() {
     }
 }
 
+function clearInputField() {
+    messageInput.value = '';
+    autoResize();
+
+    messageInput.style.display = 'none';
+    void messageInput.offsetHeight;
+    messageInput.style.display = '';
+
+    messageInput.focus();
+}
+
+function startNewConversation() {
+    // Remove todas as mensagens da tela
+    chatWindow.querySelectorAll('.message').forEach((msg) => msg.remove());
+    setWaiting(false);
+
+    // Avisa o Java para reiniciar o histórico da conversa
+    if (window.javaBridge && typeof window.javaBridge.newConversation === 'function') {
+        try {
+            window.javaBridge.newConversation();
+        } catch (err) {
+            console.error('Erro ao iniciar nova conversa:', err);
+        }
+    }
+
+    // Mensagem de boas-vindas novamente
+    appendMessage('Olá! Eu sou a Nébula. Pergunte qualquer coisa.', 'bot');
+    messageInput.focus();
+}
+
 window.receiveBotMessage = function (text) {
     setWaiting(false);
     appendMessage(text, 'bot');
@@ -99,6 +129,22 @@ messageInput.addEventListener('keydown', (event) => {
         event.preventDefault();
         event.stopPropagation();
         sendMessage();
+    }
+});
+
+// Atalhos de teclado globais: Ctrl+N (nova conversa) e Ctrl+L (limpar campo)
+document.addEventListener('keydown', (event) => {
+    const ctrlOrCmd = event.ctrlKey || event.metaKey;
+    if (!ctrlOrCmd) return;
+
+    const key = event.key.toLowerCase();
+
+    if (key === 'n') {
+        event.preventDefault();
+        startNewConversation();
+    } else if (key === 'l') {
+        event.preventDefault();
+        clearInputField();
     }
 });
 
